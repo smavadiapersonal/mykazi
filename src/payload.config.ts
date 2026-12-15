@@ -22,6 +22,16 @@ import { seedIfEmpty } from './seed'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Vercel's Neon integration may add a custom prefix (e.g. STORAGE_DATABASE_URL), so accept any of these.
+const databaseUrl =
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  Object.entries(process.env).find(([k, v]) => /(_DATABASE_URL|_POSTGRES_URL)$/.test(k) && v)?.[1] ||
+  ''
+if (!databaseUrl) {
+  console.error('[kazi] No database connection string found. Set DATABASE_URL (or connect Neon in Vercel > Storage).')
+}
+
 const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER)
 
 export default buildConfig({
@@ -52,7 +62,7 @@ export default buildConfig({
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || '',
+      connectionString: databaseUrl,
     },
     prodMigrations: migrations,
   }),
