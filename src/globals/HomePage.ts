@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 import { anyone, loggedIn } from '../access'
 import { revalidateSite } from '../lib/revalidate'
 import { defaultFaqs } from '../seed/data'
+import { HOME_DEFAULTS } from '../seed/copy'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -10,14 +11,13 @@ export const HomePage: GlobalConfig = {
   access: { read: anyone, update: loggedIn },
   hooks: { afterChange: [() => revalidateSite()] },
   fields: [
-    { name: 'eyebrow', type: 'text', defaultValue: 'AI automation for Colorado small businesses' },
+    { name: 'eyebrow', type: 'text', defaultValue: HOME_DEFAULTS.eyebrow },
     { name: 'headline', type: 'text', required: true, defaultValue: 'Your front desk, on autopilot.' },
     {
       name: 'subhead',
       type: 'textarea',
       required: true,
-      defaultValue:
-        'Kazi sets up AI that answers calls, books appointments, sends reminders and follows up with leads, so your team can focus on the people in front of them.',
+      defaultValue: HOME_DEFAULTS.subhead,
     },
     {
       name: 'pillars',
@@ -51,11 +51,13 @@ export const HomePage: GlobalConfig = {
     {
       name: 'foundingTitle',
       type: 'text',
+      admin: { hidden: true },
       defaultValue: 'Now welcoming our first clients',
     },
     {
       name: 'foundingBody',
       type: 'textarea',
+      admin: { hidden: true },
       defaultValue:
         "Kazi is new, local and hands-on. Our first clients work directly with the founders, and we shape every build around how your business actually runs.",
     },

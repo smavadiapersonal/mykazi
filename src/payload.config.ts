@@ -18,6 +18,7 @@ import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
 import { seedIfEmpty } from './seed'
+import { updateCopy } from './seed/copy'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -88,5 +89,6 @@ export default buildConfig({
   ],
   onInit: async (payload) => {
     await seedIfEmpty(payload)
+    await updateCopy(payload)
   },
 })

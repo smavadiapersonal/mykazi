@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | Kazi',
   },
   description:
-    'Kazi sets up AI that answers calls, books appointments, sends reminders and follows up with leads for salons, dental and medical offices, real estate teams and other small businesses.',
+    'Kazi gives small businesses AI assistants that answer calls, book appointments, send reminders and follow up with leads, so owners can run more efficiently and focus on growing sales.',
   icons: { icon: '/favicon.svg' },
   openGraph: { siteName: 'Kazi', type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },

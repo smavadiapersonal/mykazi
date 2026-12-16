@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { planEmail } from '@/lib/emails'
 import { calUrl, getAssessment, getPayloadClient, getSettings, getSolutions, siteUrl } from '@/lib/payload'
 import { scoreLead, estimate, type AssessmentAnswers } from '@/lib/assessment'
+import { isPhone } from '@/lib/phone'
 
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)
 const clean = (v: unknown, max = 500) => String(v ?? '').trim().slice(0, max)
@@ -27,8 +28,10 @@ export async function submitContact(_prev: ContactState, form: FormData): Promis
   if (await rateLimited()) return { ok: false, error: 'Too many messages from this connection. Please email us instead.' }
   const name = clean(form.get('name'), 120)
   const email = clean(form.get('email'), 200)
+  const phone = clean(form.get('phone'), 40)
   const message = clean(form.get('message'), 4000)
   if (!name || !isEmail(email)) return { ok: false, error: 'Please add your name and a valid email.' }
+  if (!isPhone(phone)) return { ok: false, error: 'Please add a phone number we can reach you on.' }
   const payload = await getPayloadClient()
   await payload.create({
     collection: 'leads',
@@ -38,7 +41,7 @@ export async function submitContact(_prev: ContactState, form: FormData): Promis
       status: 'new',
       name,
       email,
-      phone: clean(form.get('phone'), 40),
+      phone,
       businessName: clean(form.get('business'), 160),
       message,
     },
@@ -63,7 +66,9 @@ export async function submitAssessment(answers: AssessmentAnswers): Promise<Asse
   if (await rateLimited()) return { ok: false, error: 'Too many submissions from this connection. Please try again later.' }
   const name = clean(answers.name, 120)
   const email = clean(answers.email, 200)
+  const phone = clean(answers.phone, 40)
   if (!name || !isEmail(email)) return { ok: false, error: 'Please add your name and a valid email.' }
+  if (!isPhone(phone)) return { ok: false, error: 'Please add a phone number we can reach you on.' }
 
   const [config, solutions, settings] = await Promise.all([getAssessment(), getSolutions(), getSettings()])
   const tasks = (config.tasks || []).filter((t) => answers.tasks.includes(t.key))
@@ -95,7 +100,7 @@ export async function submitAssessment(answers: AssessmentAnswers): Promise<Asse
       score,
       name,
       email,
-      phone: clean(answers.phone, 40),
+      phone,
       businessName: clean(answers.business, 160),
       city: clean(answers.city, 120),
       industry: clean(answers.industry, 120),
