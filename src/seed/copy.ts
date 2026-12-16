@@ -5,12 +5,14 @@
 import type { Payload } from 'payload'
 
 export const HOME_DEFAULTS = {
+  headline: 'You grow the business. Kazi handles the busywork.',
   eyebrow: 'AI assistants for small businesses',
   subhead:
     'Kazi gives your business AI assistants that handle the repetitive work: answering calls, booking appointments, sending reminders and following up with every lead. You run more efficiently, win more of the customers who reach out, and get your time back to focus on growing the business.',
 }
 
 export const SETTINGS_DEFAULTS = {
+  contactEmail: 'info@mykazi.ai',
   footerBlurb: 'AI assistants that take the repetitive work off small-business teams, so owners can focus on growth.',
 }
 
@@ -21,11 +23,13 @@ export const ABOUT_DEFAULTS = {
 
 const PREVIOUS = {
   home: {
+    headline: 'Your front desk, on autopilot.',
     eyebrow: 'AI automation for Colorado small businesses',
     subhead:
       'Kazi sets up AI that answers calls, books appointments, sends reminders and follows up with leads, so your team can focus on the people in front of them.',
   },
   settings: {
+    contactEmail: 'hello@mykazi.ai',
     footerBlurb: 'AI that takes the repetitive work off small-business teams. Based in Colorado, working with businesses anywhere.',
   },
   about: {

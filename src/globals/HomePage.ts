@@ -12,7 +12,7 @@ export const HomePage: GlobalConfig = {
   hooks: { afterChange: [() => revalidateSite()] },
   fields: [
     { name: 'eyebrow', type: 'text', defaultValue: HOME_DEFAULTS.eyebrow },
-    { name: 'headline', type: 'text', required: true, defaultValue: 'Your front desk, on autopilot.' },
+    { name: 'headline', type: 'text', required: true, defaultValue: HOME_DEFAULTS.headline },
     {
       name: 'subhead',
       type: 'textarea',
@@ -39,7 +39,7 @@ export const HomePage: GlobalConfig = {
       type: 'array',
       maxRows: 3,
       defaultValue: [
-        { title: 'Calls go to voicemail', body: 'When the front desk is busy with a client, the next caller often books with someone else.' },
+        { title: 'Calls go to voicemail', body: 'When you and your team are busy with a customer, the next caller often books with someone else.' },
         { title: 'No-shows cost real money', body: 'An empty chair or exam room is time you pay for and can never sell again.' },
         { title: 'Admin eats the day', body: 'Confirmations, forms, reminders and follow-ups pile up after hours, every day.' },
       ],

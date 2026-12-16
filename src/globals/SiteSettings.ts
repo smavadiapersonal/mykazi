@@ -10,7 +10,7 @@ export const SiteSettings: GlobalConfig = {
   access: { read: anyone, update: loggedIn },
   hooks: { afterChange: [() => revalidateSite()] },
   fields: [
-    { name: 'contactEmail', type: 'email', defaultValue: 'hello@mykazi.ai' },
+    { name: 'contactEmail', type: 'email', defaultValue: SETTINGS_DEFAULTS.contactEmail },
     { name: 'phone', type: 'text' },
     { name: 'location', type: 'text', defaultValue: 'Colorado' },
     {
