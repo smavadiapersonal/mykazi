@@ -12,7 +12,7 @@ export const SiteSettings: GlobalConfig = {
   fields: [
     { name: 'contactEmail', type: 'email', defaultValue: SETTINGS_DEFAULTS.contactEmail },
     { name: 'phone', type: 'text' },
-    { name: 'location', type: 'text', defaultValue: 'Colorado' },
+    { name: 'location', type: 'text', admin: { description: 'Not shown on the site.' } },
     {
       name: 'calLink',
       label: 'Cal.com booking link',

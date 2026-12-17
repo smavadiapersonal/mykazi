@@ -764,6 +764,9 @@ export interface SiteSetting {
   id: number;
   contactEmail?: string | null;
   phone?: string | null;
+  /**
+   * Not shown on the site.
+   */
   location?: string | null;
   /**
    * Your Cal.com event path, e.g. "kazi/discovery-call". Leave empty to show only the contact form.
