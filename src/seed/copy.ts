@@ -29,14 +29,14 @@ export const FOUNDERS = [
   {
     name: 'Sunil Mavadia',
     role: 'Co-founder',
-    photo: null as string | null,
+    photo: '/team/sunil-mavadia.jpg' as string | null,
     linkedin: 'https://www.linkedin.com/in/sunilmavadia/',
     bio: "Sunil has spent more than 20 years helping companies put new technology to work. As a Field CTO and engineering leader at enterprise software companies including CloudBees and CAST AI, he advised the technology leaders of some of the world's largest businesses on adopting AI safely, and he has written two books on putting AI agents to work responsibly. At Kazi he brings that same playbook to small businesses: find the repetitive work worth automating, set clear guardrails, and make sure every assistant pays for itself. He also speaks Swahili, which is where the name Kazi comes from.",
   },
   {
     name: 'Tony Wilmer',
     role: 'Co-founder',
-    photo: null as string | null,
+    photo: '/team/tony-wilmer.jpg' as string | null,
     linkedin: 'https://www.linkedin.com/in/tony-wilmer/',
     bio: 'Tony is a solutions architect who has spent his career automating how work gets done, designing systems for teams in software, finance and insurance, defense and health care. He was a customer of CloudBees before he joined it as a Senior Solutions Architect, so he knows what it takes to make new tools work in a real business and not just in a demo. At Kazi he designs and builds each client\'s AI assistants, connects them to the tools the business already uses, and keeps them running reliably.',
   },
