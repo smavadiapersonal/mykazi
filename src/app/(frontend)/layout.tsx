@@ -13,7 +13,7 @@ const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600'],
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Kazi | AI automation for small businesses in Colorado',
+    default: 'Kazi | AI assistants for small businesses',
     template: '%s | Kazi',
   },
   description:
@@ -35,8 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     logo: `${siteUrl}/favicon.svg`,
     slogan: 'Consider it done.',
     description: 'AI automation for small businesses: AI receptionists, booking and reminders, lead follow-up and more.',
-    areaServed: [{ '@type': 'State', name: 'Colorado' }, { '@type': 'Country', name: 'United States' }],
-    address: { '@type': 'PostalAddress', addressRegion: 'CO', addressCountry: 'US' },
+    areaServed: { '@type': 'Country', name: 'United States' },
   }
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>

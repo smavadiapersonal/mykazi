@@ -3,6 +3,7 @@
  * the previous defaults for these on an existing one, but leaves anything a partner edited alone.
  */
 import type { Payload } from 'payload'
+import { defaultFaqs } from './data'
 
 export const HOME_DEFAULTS = {
   headline: 'You grow the business. Kazi handles the busywork.',
@@ -89,12 +90,40 @@ async function swapFounders(payload: Payload) {
   payload.logger.info('Updated about-page partners with founder bios')
 }
 
+/** Location-free copy for content seeded before the site stopped mentioning Colorado. */
+const OLD_FAQ_QUESTION = 'Do you only work in Colorado?'
+const INDUSTRY_SEO: Record<string, string> = {
+  'Kazi answers calls, books appointments, cuts no-shows and asks for reviews for salons and spas in Colorado and beyond.':
+    'Kazi answers calls, books appointments, cuts no-shows and asks for reviews for salons and spas.',
+  'Kazi answers new-patient calls, automates recall reminders and digital intake for dental practices in Colorado and beyond.':
+    'Kazi answers new-patient calls, automates recall reminders and digital intake for dental practices.',
+}
+
+async function removeLocation(payload: Payload) {
+  const home = await payload.findGlobal({ slug: 'home-page', depth: 0 })
+  const faqs = home.faqs || []
+  if (faqs.some((f) => f.question === OLD_FAQ_QUESTION)) {
+    const next = defaultFaqs.find((f) => f.question === 'Where do you work?')!
+    await payload.updateGlobal({
+      slug: 'home-page',
+      data: { faqs: faqs.map((f) => (f.question === OLD_FAQ_QUESTION ? { ...f, ...next } : f)) },
+      depth: 0,
+    })
+    payload.logger.info('Replaced the Colorado FAQ')
+  }
+  for (const [oldText, newText] of Object.entries(INDUSTRY_SEO)) {
+    const { docs } = await payload.find({ collection: 'industries', where: { seoDescription: { equals: oldText } }, depth: 0, limit: 10 })
+    for (const doc of docs) await payload.update({ collection: 'industries', id: doc.id, data: { seoDescription: newText }, depth: 0 })
+  }
+}
+
 export async function updateCopy(payload: Payload) {
   try {
     await swap(payload, 'home-page', PREVIOUS.home, HOME_DEFAULTS)
     await swap(payload, 'site-settings', PREVIOUS.settings, SETTINGS_DEFAULTS)
     await swap(payload, 'about-page', PREVIOUS.about, ABOUT_DEFAULTS)
     await swapFounders(payload)
+    await removeLocation(payload)
   } catch (err) {
     payload.logger.error({ err }, 'Could not update site copy')
   }

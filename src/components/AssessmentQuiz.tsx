@@ -374,7 +374,7 @@ export function AssessmentQuiz({ industries, tasks, goals, initialIndustry }: Pr
                 </div>
                 <div className="field">
                   <label htmlFor="q-city">City</label>
-                  <input id="q-city" className="input" autoComplete="address-level2" value={a.city} onChange={(e) => set('city', e.target.value)} placeholder="e.g. Denver" />
+                  <input id="q-city" className="input" autoComplete="address-level2" value={a.city} onChange={(e) => set('city', e.target.value)} placeholder="Your city" />
                 </div>
                 <p className="fine-print">
                   By continuing you agree that Kazi may contact you about your plan. We never sell or share your details. See our <Link href="/privacy">privacy policy</Link>.

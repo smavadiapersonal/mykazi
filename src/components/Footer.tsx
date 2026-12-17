@@ -47,7 +47,7 @@ export async function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Kazi · {settings.location || 'Colorado'}
+            © {new Date().getFullYear()} Kazi
             {settings.contactEmail ? (
               <>
                 {' · '}

@@ -23,8 +23,8 @@ export const defaultFaqs = [
     answer: 'Most single automations are live in one to two weeks. Larger, connected setups take two to four. We handle the setup; you spend a couple of hours with us on calls.',
   },
   {
-    question: 'Do you only work in Colorado?',
-    answer: 'We are based in Colorado and love working with local businesses, but nearly everything we do works remotely, so we take on clients anywhere in the US.',
+    question: 'Where do you work?',
+    answer: 'Anywhere in the US. Nearly everything we build works remotely, so we set up and support your assistants over video calls and the tools you already use.',
   },
 ]
 
@@ -162,7 +162,7 @@ export const seedIndustries = [
     tools: 'Vagaro, Boulevard, Square Appointments, Fresha, Mindbody, GlossGenius',
     complianceNote: '',
     seoTitle: 'AI receptionist and booking automation for salons and spas',
-    seoDescription: 'Kazi answers calls, books appointments, cuts no-shows and asks for reviews for salons and spas in Colorado and beyond.',
+    seoDescription: 'Kazi answers calls, books appointments, cuts no-shows and asks for reviews for salons and spas.',
   },
   {
     name: 'Dental offices',
@@ -194,7 +194,7 @@ export const seedIndustries = [
     tools: 'Dentrix, Open Dental, Eaglesoft, Curve, Weave',
     complianceNote: 'For dental practices, Kazi uses only vendors that sign a HIPAA business associate agreement, keeps patient data in your systems, and does not use it to train AI models.',
     seoTitle: 'AI phone answering and patient reminders for dental offices',
-    seoDescription: 'Kazi answers new-patient calls, automates recall reminders and digital intake for dental practices in Colorado and beyond.',
+    seoDescription: 'Kazi answers new-patient calls, automates recall reminders and digital intake for dental practices.',
   },
   {
     name: 'Medical offices',
