@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { ABOUT_DEFAULTS } from '../seed/copy'
+import { ABOUT_DEFAULTS, FOUNDERS } from '../seed/copy'
 import { anyone, loggedIn } from '../access'
 import { revalidateSite } from '../lib/revalidate'
 
@@ -25,10 +25,7 @@ export const AboutPage: GlobalConfig = {
     {
       name: 'partners',
       type: 'array',
-      defaultValue: [
-        { name: 'Partner name', role: 'Co-founder', bio: 'Add a short bio from the admin: background, what you bring to clients, and a personal note.' },
-        { name: 'Partner name', role: 'Co-founder', bio: 'Add a short bio from the admin: background, what you bring to clients, and a personal note.' },
-      ],
+      defaultValue: FOUNDERS.map(({ name, role, bio, linkedin }) => ({ name, role, bio, linkedin })),
       fields: [
         { name: 'name', type: 'text', required: true },
         { name: 'role', type: 'text' },
