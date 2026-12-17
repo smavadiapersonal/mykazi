@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 import { anyone, loggedIn } from '../access'
 import { revalidateSite } from '../lib/revalidate'
 import { defaultFaqs } from '../seed/data'
+import { HOME_DEFAULTS } from '../seed/copy'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -10,14 +11,13 @@ export const HomePage: GlobalConfig = {
   access: { read: anyone, update: loggedIn },
   hooks: { afterChange: [() => revalidateSite()] },
   fields: [
-    { name: 'eyebrow', type: 'text', defaultValue: 'AI automation for Colorado small businesses' },
-    { name: 'headline', type: 'text', required: true, defaultValue: 'Your front desk, on autopilot.' },
+    { name: 'eyebrow', type: 'text', defaultValue: HOME_DEFAULTS.eyebrow },
+    { name: 'headline', type: 'text', required: true, defaultValue: HOME_DEFAULTS.headline },
     {
       name: 'subhead',
       type: 'textarea',
       required: true,
-      defaultValue:
-        'Kazi sets up AI that answers calls, books appointments, sends reminders and follows up with leads, so your team can focus on the people in front of them.',
+      defaultValue: HOME_DEFAULTS.subhead,
     },
     {
       name: 'pillars',
@@ -39,7 +39,7 @@ export const HomePage: GlobalConfig = {
       type: 'array',
       maxRows: 3,
       defaultValue: [
-        { title: 'Calls go to voicemail', body: 'When the front desk is busy with a client, the next caller often books with someone else.' },
+        { title: 'Calls go to voicemail', body: 'When you and your team are busy with a customer, the next caller often books with someone else.' },
         { title: 'No-shows cost real money', body: 'An empty chair or exam room is time you pay for and can never sell again.' },
         { title: 'Admin eats the day', body: 'Confirmations, forms, reminders and follow-ups pile up after hours, every day.' },
       ],
@@ -51,11 +51,13 @@ export const HomePage: GlobalConfig = {
     {
       name: 'foundingTitle',
       type: 'text',
+      admin: { hidden: true },
       defaultValue: 'Now welcoming our first clients',
     },
     {
       name: 'foundingBody',
       type: 'textarea',
+      admin: { hidden: true },
       defaultValue:
         "Kazi is new, local and hands-on. Our first clients work directly with the founders, and we shape every build around how your business actually runs.",
     },

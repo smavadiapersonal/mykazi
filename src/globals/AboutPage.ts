@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { ABOUT_DEFAULTS } from '../seed/copy'
 import { anyone, loggedIn } from '../access'
 import { revalidateSite } from '../lib/revalidate'
 
@@ -19,7 +20,7 @@ export const AboutPage: GlobalConfig = {
     {
       name: 'nameMeaning',
       type: 'textarea',
-      defaultValue: 'Kazi means "work" in Swahili. Our job is to take the busywork off your plate. Consider it done.',
+      defaultValue: ABOUT_DEFAULTS.nameMeaning,
     },
     {
       name: 'partners',

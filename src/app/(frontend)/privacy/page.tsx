@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
-import { getSettings } from '@/lib/payload'
 
 export const metadata: Metadata = { title: 'Privacy policy', description: 'How Kazi collects, uses and protects information.' }
 export const revalidate = 3600
 
-export default async function PrivacyPage() {
-  const { contactEmail } = await getSettings()
+export default function PrivacyPage() {
   return (
     <section className="section">
       <div className="container prose">
@@ -36,7 +34,7 @@ export default async function PrivacyPage() {
         <p>You can ask us to access, correct or delete the information we hold about you. Colorado residents have rights under the Colorado Privacy Act where it applies.</p>
         <h2>Contact</h2>
         <p>
-          Questions or requests: <a href={`mailto:${contactEmail || 'hello@mykazi.ai'}`}>{contactEmail || 'hello@mykazi.ai'}</a>.
+          Questions or requests: <a href="mailto:info@mykazi.ai">info@mykazi.ai</a>.
         </p>
       </div>
     </section>

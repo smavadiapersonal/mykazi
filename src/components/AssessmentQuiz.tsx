@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useMemo, useState, useTransition } from 'react'
 import { submitAssessment, type AssessmentResult } from '@/app/(frontend)/actions'
 import type { AssessmentAnswers } from '@/lib/assessment'
+import { isPhone } from '@/lib/phone'
 import { Icon } from './Icon'
 
 type Props = {
@@ -97,7 +98,7 @@ export function AssessmentQuiz({ industries, tasks, goals, initialIndustry }: Pr
       case 7:
         return Boolean(a.goal && a.timing)
       case 8:
-        return Boolean(a.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim()))
+        return Boolean(a.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim()) && isPhone(a.phone))
       default:
         return false
     }
@@ -354,10 +355,21 @@ export function AssessmentQuiz({ industries, tasks, goals, initialIndustry }: Pr
                     <input id="q-email" className="input" type="email" required autoComplete="email" value={a.email} onChange={(e) => set('email', e.target.value)} />
                   </div>
                   <div className="field">
-                    <label htmlFor="q-phone">
-                      Phone <span className="hint">(optional)</span>
-                    </label>
-                    <input id="q-phone" className="input" type="tel" autoComplete="tel" value={a.phone} onChange={(e) => set('phone', e.target.value)} />
+                    <label htmlFor="q-phone">Phone</label>
+                    <input
+                      id="q-phone"
+                      className="input"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      placeholder="(303) 555-0123"
+                      value={a.phone}
+                      onChange={(e) => set('phone', e.target.value)}
+                      aria-describedby="q-phone-hint"
+                    />
+                    <span id="q-phone-hint" className="hint">
+                      {a.phone.trim() && !isPhone(a.phone) ? 'Please enter a full phone number, including area code.' : 'So we can walk you through your plan.'}
+                    </span>
                   </div>
                 </div>
                 <div className="field">

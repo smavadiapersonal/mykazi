@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
-import { getSettings } from '@/lib/payload'
 
 export const metadata: Metadata = { title: 'Terms of use', description: 'Terms for using the Kazi website.' }
 export const revalidate = 3600
 
-export default async function TermsPage() {
-  const { contactEmail } = await getSettings()
+export default function TermsPage() {
   return (
     <section className="section">
       <div className="container prose">
@@ -25,7 +23,7 @@ export default async function TermsPage() {
         <p>These terms are governed by the laws of the State of Colorado.</p>
         <h2>Contact</h2>
         <p>
-          <a href={`mailto:${contactEmail || 'hello@mykazi.ai'}`}>{contactEmail || 'hello@mykazi.ai'}</a>
+          <a href="mailto:info@mykazi.ai">info@mykazi.ai</a>
         </p>
       </div>
     </section>

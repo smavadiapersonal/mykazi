@@ -26,6 +26,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <>
           <input className="input" name="name" placeholder="Your name" aria-label="Your name" required autoComplete="name" />
           <input className="input" name="email" type="email" placeholder="Email" aria-label="Email" required autoComplete="email" />
+          <input className="input" name="phone" type="tel" placeholder="Phone" aria-label="Phone" required autoComplete="tel" minLength={10} />
           <textarea className="textarea" name="message" placeholder="What would you like off your plate?" aria-label="Message" />
         </>
       ) : (
@@ -46,10 +47,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
               <input id="cf-email" className="input" name="email" type="email" required autoComplete="email" />
             </div>
             <div className="field">
-              <label htmlFor="cf-phone">
-                Phone <span className="hint">(optional)</span>
-              </label>
-              <input id="cf-phone" className="input" name="phone" type="tel" autoComplete="tel" />
+              <label htmlFor="cf-phone">Phone</label>
+              <input id="cf-phone" className="input" name="phone" type="tel" required autoComplete="tel" minLength={10} />
             </div>
           </div>
           <div className="field">

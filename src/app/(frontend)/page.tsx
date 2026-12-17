@@ -6,6 +6,24 @@ import { getHome, getIndustries, getSolutions } from '@/lib/payload'
 
 export const revalidate = 300
 
+const NAME_POINTS = [
+  {
+    icon: 'check',
+    title: 'A business that runs more efficiently',
+    body: 'Calls, bookings, reminders and follow-ups happen on their own, without extra hires, late nights or things slipping through the cracks.',
+  },
+  {
+    icon: 'chart',
+    title: 'More sales from the customers you already attract',
+    body: 'Every call gets answered and every lead gets a fast follow-up, so the people who are ready to buy actually do.',
+  },
+  {
+    icon: 'sparkle',
+    title: 'Your time back for growing the business',
+    body: 'Owners spend less time on admin and more on customers, their team and the next opportunity.',
+  },
+]
+
 export default async function HomePage() {
   const [home, solutions, industries] = await Promise.all([getHome(), getSolutions(), getIndustries()])
   const faqSchema = {
@@ -38,7 +56,7 @@ export default async function HomePage() {
                 <Icon name="check" size={18} /> Works with your current tools
               </span>
               <span>
-                <Icon name="check" size={18} /> Based in Colorado
+                <Icon name="check" size={18} /> Set up and run for you
               </span>
             </div>
           </div>
@@ -74,6 +92,39 @@ export default async function HomePage() {
               <p className="muted">{p.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section" id="why-kazi">
+        <div className="container split">
+          <div>
+            <span className="eyebrow">Why Kazi</span>
+            <p className="name-word">
+              Kazi
+              <small>/ˈkɑː.zi/ · Swahili for “work”</small>
+            </p>
+            <h2>We named the company after what we take off your plate.</h2>
+            <p className="lead">
+              Every business runs on two kinds of work. There is the work that grows it: serving customers, closing sales, building your team and
+              your reputation. And there is the work that just keeps it running: answering the same questions, confirming appointments, sending
+              reminders, chasing every lead.
+            </p>
+            <p className="lead">
+              Kazi’s AI assistants take on the second kind, reliably and around the clock, so you and your team can give your full attention to the
+              first. You hand us the work. Consider it done.
+            </p>
+          </div>
+          <div className="grid" style={{ gap: 16 }}>
+            {NAME_POINTS.map((p) => (
+              <div key={p.title} className="card">
+                <span className="icon-tile">
+                  <Icon name={p.icon} />
+                </span>
+                <h3>{p.title}</h3>
+                <p className="muted">{p.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -132,7 +183,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Why Kazi</span>
+            <span className="eyebrow">What you get</span>
             <h2>Less admin. More of the work you love.</h2>
           </div>
           <div className="grid grid-3">
@@ -194,23 +245,6 @@ export default async function HomePage() {
               ))}
               <Link href="/assessment">
                 Something else <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-sm">
-        <div className="container">
-          <div className="band bg-ink">
-            <div>
-              <span className="eyebrow">Founding clients</span>
-              <h2>{home.foundingTitle}</h2>
-              <p className="lead">{home.foundingBody}</p>
-            </div>
-            <div className="btn-row" style={{ justifyContent: 'flex-start' }}>
-              <Link href="/book" className="btn btn-primary">
-                Talk to the founders
               </Link>
             </div>
           </div>
