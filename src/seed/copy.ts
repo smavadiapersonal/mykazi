@@ -21,6 +21,31 @@ export const ABOUT_DEFAULTS = {
     'Kazi means "work" in Swahili. We chose it because the work is exactly what we take off your plate: the calls, confirmations, reminders and follow-ups that keep a business running but never grow it. Our AI assistants handle that, so owners can spend their time on customers, their team and growth. Consider it done.',
 }
 
+/**
+ * Co-founder bios. Photos are static files in /public/team; drop a headshot there and set `photo`
+ * here. A photo uploaded in the admin always wins over this file.
+ */
+export const FOUNDERS = [
+  {
+    name: 'Sunil Mavadia',
+    role: 'Co-founder',
+    photo: '/team/sunil-mavadia.jpg' as string | null,
+    linkedin: 'https://www.linkedin.com/in/sunilmavadia/',
+    bio: "Sunil has spent more than 20 years helping companies put new technology to work. As a Field CTO and engineering leader at enterprise software companies including CloudBees and CAST AI, he advised the technology leaders of some of the world's largest businesses on adopting AI safely, and he has written two books on putting AI agents to work responsibly. At Kazi he brings that same playbook to small businesses: find the repetitive work worth automating, set clear guardrails, and make sure every assistant pays for itself. He also speaks Swahili, which is where the name Kazi comes from.",
+  },
+  {
+    name: 'Tony Wilmer',
+    role: 'Co-founder',
+    photo: '/team/tony-wilmer.jpg' as string | null,
+    linkedin: 'https://www.linkedin.com/in/tony-wilmer/',
+    bio: 'Tony is a solutions architect who has spent his career automating how work gets done, designing systems for teams in software, finance and insurance, defense and health care. He was a customer of CloudBees before he joined it as a Senior Solutions Architect, so he knows what it takes to make new tools work in a real business and not just in a demo. At Kazi he designs and builds each client\'s AI assistants, connects them to the tools the business already uses, and keeps them running reliably.',
+  },
+]
+
+export const founderPhoto = (name: string) => FOUNDERS.find((f) => f.name === name)?.photo ?? null
+
+const PLACEHOLDER_PARTNER = 'Partner name'
+
 const PREVIOUS = {
   home: {
     headline: 'Your front desk, on autopilot.',
@@ -51,11 +76,25 @@ async function swap(payload: Payload, slug: Slug, previous: Record<string, strin
   payload.logger.info(`Updated ${slug} copy: ${Object.keys(data).join(', ')}`)
 }
 
+/** Replaces the placeholder partner cards with the founder bios, unless a partner already edited them. */
+async function swapFounders(payload: Payload) {
+  const doc = await payload.findGlobal({ slug: 'about-page', depth: 0 })
+  const partners = doc.partners || []
+  if (partners.length > 0 && !partners.every((p) => p.name === PLACEHOLDER_PARTNER)) return
+  await payload.updateGlobal({
+    slug: 'about-page',
+    data: { partners: FOUNDERS.map(({ name, role, bio, linkedin }) => ({ name, role, bio, linkedin })) },
+    depth: 0,
+  })
+  payload.logger.info('Updated about-page partners with founder bios')
+}
+
 export async function updateCopy(payload: Payload) {
   try {
     await swap(payload, 'home-page', PREVIOUS.home, HOME_DEFAULTS)
     await swap(payload, 'site-settings', PREVIOUS.settings, SETTINGS_DEFAULTS)
     await swap(payload, 'about-page', PREVIOUS.about, ABOUT_DEFAULTS)
+    await swapFounders(payload)
   } catch (err) {
     payload.logger.error({ err }, 'Could not update site copy')
   }

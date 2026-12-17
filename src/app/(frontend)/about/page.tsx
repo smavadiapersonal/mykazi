@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Closing } from '@/components/Closing'
 import { getAbout } from '@/lib/payload'
+import { founderPhoto } from '@/seed/copy'
 
 export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Kazi is a Colorado-based team that helps small businesses automate their most repetitive work with AI.',
+  description: 'Meet the founders of Kazi, who help small businesses hand their most repetitive work to AI assistants.',
 }
 
 const initials = (name: string) =>
@@ -38,10 +39,11 @@ export default async function AboutPage() {
           </div>
           <div className="grid grid-2">
             {(about.partners || []).map((p) => {
-              const photo = typeof p.photo === 'object' && p.photo ? p.photo : null
+              const upload = typeof p.photo === 'object' && p.photo?.url ? p.photo : null
+              const src = upload?.url || founderPhoto(p.name)
               return (
                 <div key={p.id} className="card person">
-                  <div className="avatar">{photo?.url ? <img src={photo.url} alt={photo.alt || p.name} /> : initials(p.name)}</div>
+                  <div className="avatar">{src ? <img src={src} alt={upload?.alt || p.name} /> : initials(p.name)}</div>
                   <div>
                     <h3>{p.name}</h3>
                     {p.role ? <p className="role">{p.role}</p> : null}
@@ -80,12 +82,12 @@ export default async function AboutPage() {
       <section className="section">
         <div className="container split">
           <div>
-            <span className="eyebrow">Where we work</span>
-            <h2>Colorado-based. Happy to help anywhere.</h2>
+            <span className="eyebrow">Working together</span>
+            <h2>Start with a 20-minute call.</h2>
           </div>
           <div>
             <p className="lead">
-              We are based in Colorado and love meeting local business owners in person along the Front Range. Almost everything we build works remotely, so we take on clients across the US.
+              Tell us where the repetitive work piles up. You will talk to the founders who would build your assistants, and we will tell you plainly what is worth automating and what is not.
             </p>
             <Link href="/book" className="btn btn-primary">
               Book a free 20-minute call
