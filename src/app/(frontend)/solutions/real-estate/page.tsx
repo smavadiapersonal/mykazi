@@ -4,8 +4,9 @@ import { Closing } from '@/components/Closing'
 import { Faq } from '@/components/Faq'
 import { Icon } from '@/components/Icon'
 import { PropertyAnswers } from '@/components/PropertyAnswers'
-import { RentSnapshot } from '@/components/RentSnapshot'
+import { RealEstateDay } from '@/components/RealEstateDay'
 import {
+  AGENT_CAPABILITIES,
   ANSWERS,
   CAPABILITIES,
   PRINCIPLES,
@@ -21,9 +22,9 @@ import {
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'AI for real estate and property management',
+  title: 'AI for real estate agents, landlords and property managers',
   description:
-    'Kazi tracks rent, leases, deposits and vacancies for landlords and property managers, and drafts tenant reminders for your approval.',
+    'Kazi answers leads and books showings for agents, and tracks rent, leases, deposits and vacancies for landlords and property managers.',
   alternates: { canonical: REAL_ESTATE_PATH },
 }
 
@@ -36,10 +37,10 @@ export default function RealEstateSolutionPage() {
             <p className="breadcrumb">
               <Link href="/solutions">Solutions</Link> / Real estate
             </p>
-            <h1>Every rent, lease and deadline, handled.</h1>
+            <h1>Every lead, lease and deadline, handled.</h1>
             <p className="lead">
-              Kazi gives landlords and property managers an AI assistant that keeps track of who has paid, which leases are ending and what needs
-              you today. You spend the time growing your portfolio.
+              Kazi gives agents, landlords and property managers an AI assistant that replies to every inquiry, books showings, and keeps track of
+              rent and leases. You spend the time closing deals and growing your portfolio.
             </p>
             <div className="btn-row">
               <Link href="/assessment?industry=Real%20estate" className="btn btn-primary">
@@ -50,13 +51,71 @@ export default function RealEstateSolutionPage() {
               </Link>
             </div>
           </div>
-          <RentSnapshot />
+          <RealEstateDay />
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <nav className="audience-nav" aria-label="Jump to your kind of real estate">
+        <div className="container">
+          <a href="#agents">For agents</a>
+          <a href="#rentals">For landlords and property managers</a>
+        </div>
+      </nav>
+
+      <section className="section anchor" id="agents">
+        <div className="container">
+          <div className="split split-center">
+            <div>
+              <span className="eyebrow">For agents</span>
+              <h2>Be the first to reply, even at 9:42 PM.</h2>
+              <p className="lead">
+                Buyers often message several agents at once. Kazi answers each one right away, finds out what they are looking for, and puts the
+                showing on your calendar.
+              </p>
+              <Link href="/industries/real-estate" className="text-link">
+                See an agent’s day before and after Kazi
+              </Link>
+            </div>
+            <div className="mock" role="group" aria-label="Example: a late-evening buyer inquiry answered and booked by Kazi">
+              <div className="mock-top">
+                <span>New inquiry · 9:42 PM</span>
+                <span>Example</span>
+              </div>
+              <p className="bubble-label">Buyer</p>
+              <div className="bubble them">Is 18 Birch Lane still available? We’d love to see it this weekend.</div>
+              <p className="bubble-label right">Kazi, for your team</p>
+              <div className="bubble kazi">It is! Saturday at 11:00 AM or 2:30 PM are open. Which works better for you?</div>
+              <p className="bubble-label">Buyer</p>
+              <div className="bubble them">11 is perfect.</div>
+              <div className="booked-card">
+                <span className="check">
+                  <Icon name="calendar" size={20} />
+                </span>
+                <div>
+                  <strong>Showing booked, Sat 11:00 AM</strong>
+                  <small>Added to your calendar · Summary sent to you</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-4 after-split">
+            {AGENT_CAPABILITIES.map((c) => (
+              <div key={c.title}>
+                <span className="icon-tile">
+                  <Icon name={c.icon} />
+                </span>
+                <h3>{c.title}</h3>
+                <p className="muted">{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-mist anchor" id="rentals">
         <div className="container split">
           <div>
+            <span className="eyebrow">For landlords and property managers</span>
             <h2>One clear picture of every property.</h2>
             <p className="lead">
               Rent lives in a spreadsheet, leases in a folder and costs in your accounting. Deadlines slip through the gaps. Kazi reads them all and
@@ -98,7 +157,7 @@ export default function RealEstateSolutionPage() {
       <section className="section bg-mist">
         <div className="container">
           <div className="section-head">
-            <h2>What Kazi keeps track of.</h2>
+            <h2>What Kazi keeps track of in your rentals.</h2>
           </div>
           <div className="grid grid-3">
             {CAPABILITIES.map((c) => (
@@ -212,16 +271,10 @@ export default function RealEstateSolutionPage() {
             <h2>Real estate questions.</h2>
           </div>
           <Faq items={REAL_ESTATE_FAQS} />
-          <p className="muted" style={{ textAlign: 'center', marginTop: 32 }}>
-            Selling homes instead of managing them?{' '}
-            <Link href="/industries/real-estate" className="text-link">
-              See Kazi for agents and sales teams
-            </Link>
-          </p>
         </div>
       </section>
 
-      <Closing line="Hand over the rent roll." />
+      <Closing line="Tell us which real estate task eats your week." />
     </>
   )
 }

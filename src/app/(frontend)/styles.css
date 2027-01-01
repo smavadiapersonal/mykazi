@@ -1260,54 +1260,67 @@ p {
   color: var(--ink-soft);
   margin-bottom: 12px;
 }
-.rent-total strong {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 2.8rem;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.rent-total span {
-  color: #aab2c2;
-  font-size: 0.95rem;
-}
-.rent-bar {
-  height: 8px;
-  margin: 18px 0 8px;
-  border-radius: 999px;
-  background: #3a4357;
-  overflow: hidden;
-}
-.rent-bar span {
-  display: block;
-  height: 100%;
-  background: var(--green);
-}
-.rent-rows,
+.day-rows,
 .records,
 .timeline {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.rent-rows li {
+.day-rows li {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
+  gap: 14px;
+  padding: 14px 0;
   border-bottom: 1px solid #2b3449;
-  font-size: 0.92rem;
 }
-.rent-rows li:last-child {
+.day-rows li:first-child {
+  padding-top: 0;
+}
+.day-rows li:last-child {
   border-bottom: 0;
 }
-.rent-rows span {
-  color: #aab2c2;
+.day-rows svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--green);
 }
-.rent-rows b {
+.day-rows b {
+  display: block;
   font-weight: 600;
-  text-align: right;
+  line-height: 1.4;
+}
+.day-rows span {
+  display: block;
+  color: #aab2c2;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.audience-nav {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.audience-nav .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+}
+.audience-nav a {
+  padding: 16px 0;
+  font-weight: 600;
+  color: var(--green-dark);
+  text-decoration: none;
+}
+.audience-nav a:hover {
+  text-decoration: underline;
+}
+.anchor {
+  scroll-margin-top: 72px;
+}
+.split-center {
+  align-items: center;
+}
+.after-split {
+  margin-top: 64px;
 }
 .records li {
   display: flex;
@@ -1441,7 +1454,10 @@ p {
   scroll-margin-top: 72px;
 }
 .industry-solution .check-list {
-  margin: 0 0 28px;
+  margin-top: 12px;
+}
+.industry-solution .btn {
+  margin-top: 32px;
 }
 @media (max-width: 960px) {
   .ask {

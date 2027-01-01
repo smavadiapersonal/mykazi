@@ -2,15 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Closing } from '@/components/Closing'
 import { Icon } from '@/components/Icon'
-import { RentSnapshot } from '@/components/RentSnapshot'
 import { getSolutions } from '@/lib/payload'
-import { REAL_ESTATE_PATH } from '@/lib/real-estate'
+import { AUDIENCES, REAL_ESTATE_PATH } from '@/lib/real-estate'
 
 export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Solutions',
-  description: 'AI receptionist, booking and reminders, instant lead follow-up, intake, reviews, invoicing and real estate property management, set up and maintained by Kazi.',
+  description: 'AI receptionist, booking and reminders, instant lead follow-up, intake, reviews, invoicing and real estate, set up and maintained by Kazi.',
 }
 
 export default async function SolutionsPage() {
@@ -83,24 +82,30 @@ export default async function SolutionsPage() {
       </section>
 
       <section className="section bg-mist industry-solution" id="real-estate">
-        <div className="container hero-grid">
-          <div>
+        <div className="container">
+          <div className="section-head">
             <span className="icon-tile">
               <Icon name="home" />
             </span>
             <h2>Real estate</h2>
-            <p className="lead">For landlords and property managers: an AI assistant that keeps up with rent, leases and tenants across every property.</p>
-            <ul className="check-list">
-              <li>See who has paid, who is late and by how much</li>
-              <li>Catch lease renewals and notice deadlines early</li>
-              <li>Check deposits, vacancies and income by property</li>
-              <li>Approve tenant reminders that are already written</li>
-            </ul>
-            <Link href={REAL_ESTATE_PATH} className="btn btn-primary">
-              See Kazi for real estate
-            </Link>
+            <p className="lead">AI assistants for agents, landlords and property managers, whether you sell homes, rent them out or do both.</p>
           </div>
-          <RentSnapshot />
+          <div className="grid grid-2">
+            {AUDIENCES.map((a) => (
+              <Link key={a.anchor} href={`${REAL_ESTATE_PATH}#${a.anchor}`} className="card card-link">
+                <h3>{a.title}</h3>
+                <ul className="check-list">
+                  {a.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <span className="more">See how it works →</span>
+              </Link>
+            ))}
+          </div>
+          <Link href={REAL_ESTATE_PATH} className="btn btn-primary">
+            See Kazi for real estate
+          </Link>
         </div>
       </section>
       <Closing />

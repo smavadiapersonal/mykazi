@@ -9,6 +9,60 @@ import type { IconName } from './icons'
 
 export const REAL_ESTATE_PATH = '/solutions/real-estate'
 
+export const DAY_ITEMS: { icon: IconName; title: string; detail: string }[] = [
+  { icon: 'message', title: 'New buyer answered', detail: 'Asked about 18 Birch Lane at 9:42 PM, reply sent in under a minute' },
+  { icon: 'calendar', title: 'Showing booked', detail: '18 Birch Lane, Saturday at 11:00 AM' },
+  { icon: 'receipt', title: 'March rent', detail: '$28,450 received of $31,500 due' },
+  { icon: 'bell', title: 'Lease notice due Mar 31', detail: 'Maple Court 9, lease ends Apr 30' },
+]
+
+/** The two sides of the business, listed on /solutions. */
+export const AUDIENCES: { title: string; anchor: string; items: string[] }[] = [
+  {
+    title: 'For agents',
+    anchor: 'agents',
+    items: [
+      'Every buyer and seller inquiry answered in under a minute',
+      'Showings booked from your real availability',
+      'Long-term leads kept warm until they are ready',
+      'Listing descriptions and seller updates drafted for you',
+    ],
+  },
+  {
+    title: 'For landlords and property managers',
+    anchor: 'rentals',
+    items: [
+      'See who has paid, who is late and by how much',
+      'Catch lease renewals and notice deadlines early',
+      'Check deposits, vacancies and income by property',
+      'Approve tenant reminders that are already written',
+    ],
+  },
+]
+
+export const AGENT_CAPABILITIES: { icon: IconName; title: string; body: string }[] = [
+  {
+    icon: 'message',
+    title: 'Instant lead reply',
+    body: 'Inquiries from listing portals, your website and ads get a personal text and email right away, including nights and weekends.',
+  },
+  {
+    icon: 'calendar',
+    title: 'Showings',
+    body: 'Buyers pick a time that is really open on your calendar. Kazi confirms it, sends reminders and handles changes.',
+  },
+  {
+    icon: 'bell',
+    title: 'Long-term follow-up',
+    body: 'Buyers and sellers who are months away keep hearing from you, and you get an alert when one is ready to talk.',
+  },
+  {
+    icon: 'file',
+    title: 'Listings and seller updates',
+    body: 'Listing descriptions, social posts and weekly seller updates arrive as drafts for you to edit and approve.',
+  },
+]
+
 export const SOURCES = ['Google Sheets', 'Excel', 'Google Drive', 'QuickBooks', 'Xero', 'Gmail', 'Outlook', 'Calendars']
 
 export const RECORDS: { icon: IconName; label: string; value: string }[] = [
@@ -132,24 +186,24 @@ export const TIMELINE = [
 ]
 
 export const PRINCIPLES = [
-  { title: 'Your records are the source', body: 'Amounts and dates come from your own rent roll, leases and books. If something is missing, Kazi says so.' },
-  { title: 'The oldest problems come first', body: 'Overdue rent is grouped by age, from under 30 days to over 90, so you know which conversation to have today.' },
-  { title: 'You have the last word', body: 'No message goes to a tenant until you or someone on your team approves it.' },
+  { title: 'Your records are the source', body: 'Listing details, amounts and dates come from your own calendar, leases and books. If something is missing, Kazi says so.' },
+  { title: 'The urgent things come first', body: 'Leads who are ready to talk and the oldest overdue rent go to the top, so you know which conversation to have today.' },
+  { title: 'You have the last word', body: 'Lead replies follow wording you signed off in advance. Tenant messages and listing copy wait for your approval each time.' },
 ]
 
 export const STEPS = [
-  { title: 'Connect', body: 'We link the spreadsheets, accounting and email you already use.' },
-  { title: 'Organize', body: 'Kazi matches rent, leases, deposits and costs to the right unit.' },
+  { title: 'Connect', body: 'We link the calendar, email, spreadsheets and accounting you already use.' },
+  { title: 'Organize', body: 'Kazi sorts leads by listing, and rent, leases and costs by unit.' },
   { title: 'Ask', body: 'Ask a question in plain English and get a straight answer.' },
-  { title: 'Automate', body: 'Reminders, renewal checks and the monthly review run on schedule.' },
-  { title: 'Approve', body: 'You read each tenant message, change what you like and send.' },
+  { title: 'Automate', body: 'Lead replies, follow-up, rent checks and the monthly review run on their own.' },
+  { title: 'Approve', body: 'You read the drafts, change what you like and send.' },
 ]
 
 export const REAL_ESTATE_FAQS = [
   {
     question: 'Who is this for?',
     answer:
-      'Landlords, property managers and small real estate companies that keep track of rent and leases across more than a handful of units. If you are an agent or a sales team, our lead follow-up and showing scheduling will fit you better.',
+      'Agents and sales teams, landlords, and property managers. If you do more than one of these, Kazi can cover them together. Most people start with the one job that takes the most time and add from there.',
   },
   {
     question: 'Do we have to replace our spreadsheets or software?',
@@ -157,15 +211,20 @@ export const REAL_ESTATE_FAQS = [
       'No. Kazi reads from what you already keep, such as Google Sheets, Excel, QuickBooks or Xero. If you run property-management software, tell us which one and we will confirm what it can connect to before we start.',
   },
   {
-    question: 'Will Kazi message our tenants on its own?',
-    answer: 'No. Kazi writes the draft and you approve it. Formal legal notices stay with you and your attorney.',
+    question: 'What does Kazi send without asking me?',
+    answer:
+      'New leads get an instant reply, and showings get confirmations and reminders, using wording you approve during setup. Messages to tenants are always drafts until you approve them, and formal legal notices stay with you and your attorney.',
+  },
+  {
+    question: 'What happens when a buyer asks something Kazi should not answer?',
+    answer: 'It goes to you. Questions about price, offers, contracts or anything that needs a licensed agent are passed on with a summary of the conversation.',
   },
   {
     question: 'Can we get the monthly review automatically?',
     answer: 'Yes. You choose the day and who receives it. You can also ask for the same figures at any point during the month.',
   },
   {
-    question: 'Is our tenant data safe?',
+    question: 'Is our client and tenant data safe?',
     answer: 'We build on accounts your business owns, connect only what each workflow needs, and never sell or share your data.',
   },
 ]
