@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Closing } from '@/components/Closing'
 import { Icon } from '@/components/Icon'
 import { getIndustries, getIndustry } from '@/lib/payload'
+import { REAL_ESTATE_PATH } from '@/lib/real-estate'
 
 export const revalidate = 300
 export const dynamicParams = true
@@ -93,6 +94,18 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {industry.slug === 'real-estate' ? (
+        <section className="section-sm" style={{ paddingBottom: 0 }}>
+          <div className="container">
+            <Link href={REAL_ESTATE_PATH} className="card card-link">
+              <h2 style={{ fontSize: '1.4rem' }}>Agents, landlords and property managers</h2>
+              <p className="muted">See everything Kazi does for real estate, from lead replies and showings to rent, leases, deposits and vacancies.</p>
+              <span className="more">See the full real estate solution →</span>
+            </Link>
           </div>
         </section>
       ) : null}
