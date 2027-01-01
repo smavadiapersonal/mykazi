@@ -184,15 +184,11 @@ export default function RealEstateSolutionPage() {
               <h3>Rent follow-up</h3>
               <p className="muted">Kazi checks who has paid, works out who is late and by how much, and writes a polite reminder for each one.</p>
               <div className="job-demo">
-                <p className="example-label">Example draft · Harbor Street 11</p>
+                <p className="example-label">Example reminder · Harbor Street 11</p>
                 <p>
                   Hi, a quick note that March rent of $1,600 for Harbor Street 11 has not reached us yet. If you have already sent it, thank you. If
                   not, could you let us know when to expect it?
                 </p>
-                <div className="tags">
-                  <span className="tag tag-green">Approve</span>
-                  <span className="tag">Edit</span>
-                </div>
               </div>
             </div>
             <div className="card job">
@@ -235,7 +231,7 @@ export default function RealEstateSolutionPage() {
       <section className="section bg-ink">
         <div className="container">
           <div className="section-head">
-            <h2>An assistant that checks with you first.</h2>
+            <h2>An assistant that works your way.</h2>
           </div>
           <div className="grid grid-3">
             {PRINCIPLES.map((p) => (

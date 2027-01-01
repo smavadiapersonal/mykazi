@@ -26,7 +26,7 @@ export function RealEstateDay() {
         </span>
         <div>
           <strong>3 rent reminders drafted</strong>
-          <small>Waiting for your approval</small>
+          <small>One for each unit with an overdue balance</small>
         </div>
       </div>
     </div>

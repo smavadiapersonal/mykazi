@@ -35,7 +35,7 @@ export const AUDIENCES: { title: string; anchor: string; items: string[] }[] = [
       'See who has paid, who is late and by how much',
       'Catch lease renewals and notice deadlines early',
       'Check deposits, vacancies and income by property',
-      'Approve tenant reminders that are already written',
+      'Get rent reminders and renewal notes written for you',
     ],
   },
 ]
@@ -102,8 +102,8 @@ export const CAPABILITIES: { icon: IconName; title: string; body: string }[] = [
   },
   {
     icon: 'message',
-    title: 'Messages ready to send',
-    body: 'Rent reminders and renewal notes are written for you, politely and with the right figures. They wait for your OK.',
+    title: 'Tenant messages',
+    body: 'Rent reminders and renewal notes are written for you, politely and with the right figures.',
   },
 ]
 
@@ -176,7 +176,7 @@ export const REVIEW_ITEMS = [
   'Deposits that do not match the lease',
   'Empty units and the rent they are costing you',
   'Income against running costs, property by property',
-  'Draft messages waiting for your approval',
+  'Rent reminders and renewal notes written that month',
 ]
 
 export const TIMELINE = [
@@ -188,7 +188,7 @@ export const TIMELINE = [
 export const PRINCIPLES = [
   { title: 'Your records are the source', body: 'Listing details, amounts and dates come from your own calendar, leases and books. If something is missing, Kazi says so.' },
   { title: 'The urgent things come first', body: 'Leads who are ready to talk and the oldest overdue rent go to the top, so you know which conversation to have today.' },
-  { title: 'You have the last word', body: 'Lead replies follow wording you signed off in advance. Tenant messages and listing copy wait for your approval each time.' },
+  { title: 'You set the wording', body: 'Lead replies follow wording you signed off in advance, and listing copy comes to you as a draft to edit.' },
 ]
 
 export const STEPS = [
@@ -196,7 +196,7 @@ export const STEPS = [
   { title: 'Organize', body: 'Kazi sorts leads by listing, and rent, leases and costs by unit.' },
   { title: 'Ask', body: 'Ask a question in plain English and get a straight answer.' },
   { title: 'Automate', body: 'Lead replies, follow-up, rent checks and the monthly review run on their own.' },
-  { title: 'Approve', body: 'You read the drafts, change what you like and send.' },
+  { title: 'Grow', body: 'You get time back for clients, deals and new properties.' },
 ]
 
 export const REAL_ESTATE_FAQS = [
@@ -211,9 +211,9 @@ export const REAL_ESTATE_FAQS = [
       'No. Kazi reads from what you already keep, such as Google Sheets, Excel, QuickBooks or Xero. If you run property-management software, tell us which one and we will confirm what it can connect to before we start.',
   },
   {
-    question: 'What does Kazi send without asking me?',
+    question: 'Do we control what Kazi says?',
     answer:
-      'New leads get an instant reply, and showings get confirmations and reminders, using wording you approve during setup. Messages to tenants are always drafts until you approve them, and formal legal notices stay with you and your attorney.',
+      'Yes. New leads get an instant reply, and showings get confirmations and reminders, using wording you approve during setup. Formal legal notices stay with you and your attorney.',
   },
   {
     question: 'What happens when a buyer asks something Kazi should not answer?',

@@ -1408,8 +1408,8 @@ p {
   border-radius: 14px;
   background: var(--mist);
 }
-.job-demo .tag:not(.tag-green) {
-  background: var(--white);
+.job-demo > p:last-child {
+  margin-bottom: 0;
 }
 .timeline li {
   position: relative;
