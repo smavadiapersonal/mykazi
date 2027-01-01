@@ -11,6 +11,7 @@ Built with Next.js and Payload CMS on Postgres. The public site and the admin (`
 | Home | `/` |
 | How it works | `/how-it-works` |
 | Solutions | `/solutions` |
+| Real estate solution (copy in `src/lib/real-estate.ts`, not in the admin) | `/solutions/real-estate` |
 | Industries index and one page per industry | `/industries`, `/industries/<slug>` |
 | Free automation assessment (main lead capture) | `/assessment` |
 | About | `/about` |
